@@ -1,0 +1,22 @@
+CREATE DATABASE IF NOT EXISTS esencia;
+USE esencia;
+
+CREATE TABLE IF NOT EXISTS usuarios (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(80) NOT NULL,
+    email VARCHAR(120) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    rol ENUM('cliente', 'admin') NOT NULL DEFAULT 'cliente'
+    
+);
+
+CREATE TABLE IF NOT EXISTS perfumes (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    marca VARCHAR(80) NOT NULL,
+    precio DECIMAL(12, 2) NOT NULL,
+    stock INT UNSIGNED NOT NULL DEFAULT 0,
+    imagen VARCHAR(500) DEFAULT NULL,
+
+    CHECK (precio > 0)
+);
